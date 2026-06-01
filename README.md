@@ -13,7 +13,7 @@ For a GitHub, Bitbucket, or GitLab repository, the evaluator reports:
 - **PR filtering** — which merged PRs pass structural rules (test files, change size, linked issues, English text, etc.)
 - **LLM layers** (default on) — taxonomy classification, benchmark rubrics on accepted PRs, enterprise/risk collectors, and repo quality checks (vibecode, security, production quality)
 
-Accepted PR URLs can be exported for downstream task generation (for example with `pr_to_swe_rebench_jsonl` in this monorepo).
+Accepted PR URLs can be exported for downstream task generation (for example with `swe-bench-taskgen` in this monorepo).
 
 ---
 
@@ -33,7 +33,7 @@ Accepted PR URLs can be exported for downstream task generation (for example wit
 ## Installation
 
 ```bash
-cd lazarus-repo-eval-kit
+cd repo-eval-pr-filtering-kit
 pip install -r requirements.txt
 cp .env.example .env
 # Edit .env: GitHub token + LLM API key (see below)
@@ -43,7 +43,7 @@ cp .env.example .env
 
 ## Environment (`.env`)
 
-On startup the tool loads `lazarus-repo-eval-kit/.env` automatically. For a typical GitHub run you need **two** credentials:
+On startup the tool loads `repo-eval-pr-filtering-kit/.env` automatically. For a typical GitHub run you need **two** credentials:
 
 | Variable | Required | Purpose |
 |----------|----------|---------|
@@ -183,7 +183,7 @@ With `--json --output report.json`, JSON goes to `report.json` and the CSV plus 
 
 Human-readable summary is printed to the terminal when `--json` is not set.
 
-Submit results: upload the CSV via [lazarus.turing.com](https://lazarus.turing.com/) with the information they request. Use the `*_accepted.txt` and `*_partially_accepted.txt` lists as input for downstream task generation (for example with `pr_to_swe_rebench_jsonl` in this monorepo).
+Submit results: upload the CSV via [lazarus.turing.com](https://lazarus.turing.com/) with the information they request. Use the `*_accepted.txt` and `*_partially_accepted.txt` lists as input for downstream task generation (for example with `swe-bench-taskgen` in this monorepo).
 
 ---
 
@@ -275,7 +275,7 @@ Personal or project access token with API read access; use `gitlab:group/.../rep
 ## Project layout
 
 ```
-lazarus-repo-eval-kit/
+repo-eval-pr-filtering-kit/
   README.md
   repo_evaluator.py          # CLI entry point
   requirements.txt
